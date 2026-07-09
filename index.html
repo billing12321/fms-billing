@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMS Event Management - Billing System</title>
+<style>
+/* Import Google Fonts for better typography */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+  margin: 0;
+}
+
+.container {
+  max-width: 650px;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.2);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+  position: relative;
+  padding-bottom: 15px;
+}
+
+h1:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 3px;
+}
+
+h3 {
+  color: #2c3e50;
+  margin: 20px 0 15px;
+  font-size: 20px;
+  font-weight: 600;
+  border-left: 4px solid #667eea;
+  padding-left: 15px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #34495e;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 5px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+input:hover, select:hover {
+  border-color: #764ba2;
+}
+
+button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 14px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button[style*="background:#dc3545"] {
+  background: linear-gradient(135deg, #f43b47 0%, #c51244 100%) !important;
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.row > * {
+  flex: 1;
+  min-width: 150px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 500px;
+  background: white;
+}
+
+th {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 15px 10px;
+  border: none;
+}
+
+th:first-child {
+  border-top-left-radius: 10px;
+}
+
+th:last-child {
+  border-top-right-radius: 10px;
+}
+
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #eef2f7;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background-color: #f8f9ff;
+}
+
+td button {
+  background: linear-gradient(135deg, #f43b47 0%, #c51244 100%);
+  color: white;
+  border: none;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+td button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+
+.grand {
+  text-align: right;
+  font-weight: 700;
+  font-size: 24px;
+  margin-top: 20px;
+  padding: 15px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 10px;
+  color: #2c3e50;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.grand span {
+  color: #667eea;
+  font-size: 28px;
+  margin-left: 10px;
+}
+
+#variantWrapper {
+  margin-top: 10px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Loading animation for buttons */
+button::after {
+  display: none;
+}
+
+/* Responsive design improvements */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  
+  .container {
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 22px;
+  }
+  
+  h3 {
+    font-size: 18px;
+  }
+  
+  th, td {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+  
+  button {
+    font-size: 13px;
+    padding: 12px;
+  }
+  
+  .grand {
+    font-size: 18px;
+  }
+  
+  .grand span {
+    font-size: 22px;
+  }
+  
+  .row {
+    gap: 10px;
+  }
+  
+  .row > * {
+    min-width: 120px;
+  }
+}
+
+/* Add subtle pattern overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" stroke="white" stroke-width="2"/></svg>');
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Input group styling */
+.input-group {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 5px;
+  transition: all 0.3s ease;
+}
+
+.input-group:hover {
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Badge for extra charges */
+.extra-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+/* Tooltip style */
+[title] {
+  position: relative;
+  cursor: help;
+}
+
+[title]:hover:after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2c3e50;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <i><h1>FMS EVENT MANAGEMENT & CATERING</h1></i>
+
+  <label for="customer">👤 Customer Name:</label>
+  <input type="text" id="customer" placeholder="Enter customer name" title="Enter the customer's full name">
+
+  <!-- Item + Quantity + Variant -->
+  <div class="row">
+    <div style="flex:2">
+      <label for="item">📦 Select Item:</label>
+      <select id="item" title="Choose an item from the inventory"></select>
+      <div id="variantWrapper"></div>
+    </div>
+    <div style="flex:1">
+      <label for="quantity">🔢 Quantity:</label>
+      <input type="number" id="quantity" min="1" placeholder="Enter quantity" title="Enter the quantity">
+    </div>
+  </div>
+
+  <!-- Add Item + Clear -->
+  <div class="row">
+    <button onclick="addItem()">➕ Add Item</button>
+    <button onclick="clearAll()" style="background:#dc3545">🗑️ Clear All</button>
+  </div>
+
+  <!-- Extra Charges -->
+  <div class="row">
+    <div style="flex:2">
+      <label for="extra1">⛺ പന്തൽ:</label>
+      <input type="number" id="extra1" min="0" placeholder="Enter Amount Here.." title="Add Pandal charges">
+    </div>
+    <div style="flex:1; align-self:end;">
+      <button onclick="addExtra1()">Add Amount</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div style="flex:2">
+      <label for="extra2">കാർപെറ്റ്:</label>
+      <input type="number" id="extra2" min="0" placeholder="Enter Amount Here.." title="Add Carpet charges">
+    </div>
+    <div style="flex:1; align-self:end;">
+      <button onclick="addExtra2()">Add Amount</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div style="flex:2">
+      <label for="extra3">✨ Ceiling & Decoration:</label>
+      <input type="number" id="extra3" min="0" placeholder="Enter Amount Here.." title="Add Ceiling & Decoration charges">
+    </div>
+    <div style="flex:1; align-self:end;">
+      <button onclick="addExtra3()">Add Amount</button>
+    </div>
+  </div>
+
+  <!-- Transportation Fee  -->
+  <div class="row">
+    <div style="flex:2">
+      <label for="transport">🚚 Loading & Transportation:</label>
+      <input type="number" id="transport" min="0" placeholder="Enter Amount Here.." title="Add Transportation charges">
+    </div>
+    <div style="flex:1; align-self:end;">
+      <button onclick="addTransport()">Add Amount</button>
+    </div>
+  </div>
+  
+ <h3>📝 Additional Items</h3>
+
+<div class="row">
+  <div style="flex:2">
+    <label for="customName">📋 Item Name:</label>
+    <input type="text" id="customName" placeholder="Enter Item Name" title="Enter custom item name">
+  </div>
+  <div style="flex:1">
+    <label for="customAmount">💰 Amount:</label>
+    <input type="number" id="customAmount" min="0" placeholder="Enter Amount" title="Enter custom item amount">
+  </div>
+</div>
+
+<div class="row">
+  <button onclick="addCustomItem()">➕ Add Custom Item</button>
+</div>
+
+
+  <div class="table-wrapper">
+    <table id="invoiceTable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Total</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <p class="grand">Grand Total: <span id="grandTotal">0.00</span></p>
+
+  <div class="row">
+    <button onclick="printInvoice()">🖨️ Print Invoice</button>
+	
+	
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
